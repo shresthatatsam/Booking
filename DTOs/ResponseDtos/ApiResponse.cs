@@ -4,7 +4,7 @@
     {
         public bool Success { get; set; }
         public string Message { get; set; } = string.Empty;
-        public T? Item { get; set; }
+        public T? Data { get; set; }
 
         public static ApiResponse<T> Ok(
             T item,
@@ -14,7 +14,7 @@
             {
                 Success = true,
                 Message = message,
-                Item = item
+                Data = item
             };
         }
 
@@ -25,7 +25,7 @@
             {
                 Success = false,
                 Message = message,
-                Item = default
+                Data = default
             };
         }
     }
