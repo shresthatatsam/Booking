@@ -42,9 +42,13 @@ public class CourtService(ApplicationDbContext db) : ICourtService
                      && x.IsActive,
                 ct);
 
-        if (club is null)
+        if (club is null )
             throw new ArgumentException(
                 "Club not found or you do not have permission to manage it.");
+
+        if (club.IsApproved is false)
+            throw new ArgumentException(
+                "Club has not been approved yet.");
 
         // Create court
         var court = new Court

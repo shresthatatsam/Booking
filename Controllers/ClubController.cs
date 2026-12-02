@@ -127,7 +127,7 @@ public class ClubController(IClubService clubService) : ControllerBase
     }
 
     [Authorize(Roles = "User,SuperAdmin")]
-    [HttpGet]
+    [HttpGet("Approved")]
     public async Task<IActionResult> GetApprovedClubs([FromQuery] PaginationRequest request,CancellationToken ct)
     {
         try
