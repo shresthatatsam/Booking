@@ -2,12 +2,12 @@
 {
     public enum SportType
     {
-        Badminton,
-        Football,
-        Basketball,
-        Tennis,
-        Volleyball,
-        Cricket,
-        TableTennis
+        Badminton=1,
+        Football=2,
+        Basketball=3,
+        Tennis=4,
+        Volleyball=5,
+        Cricket=6,
+        TableTennis=7
     }
 }

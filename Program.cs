@@ -51,6 +51,8 @@ builder.Services.Configure<EmailSettings>(
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<IClubService, ClubService>();
 builder.Services.AddScoped<ICourtService, CourtService>();
+builder.Services.AddScoped<IBookingCourtService, BookingCourtService>();
+builder.Services.AddScoped<ICourtScheduleService, CourtScheduleService>();
 builder.Services.AddControllers(); builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen(options =>

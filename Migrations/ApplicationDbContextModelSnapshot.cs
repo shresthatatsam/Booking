@@ -98,6 +98,56 @@ namespace Booking.Api.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Booking.Api.Entities.BookingCourt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CancelledAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CourtId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("EndTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourtId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("BookingCourts");
+                });
+
             modelBuilder.Entity("Booking.Api.Entities.Club", b =>
                 {
                     b.Property<Guid>("Id")
@@ -192,6 +242,77 @@ namespace Booking.Api.Migrations
                     b.ToTable("Courts");
                 });
 
+            modelBuilder.Entity("Booking.Api.Entities.MatchParticipant", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("OpenMatchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("OpenMatchId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("MatchParticipant");
+                });
+
+            modelBuilder.Entity("Booking.Api.Entities.OpenMatch", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BookingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MaxPlayers")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PricePerPlayer")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookingId")
+                        .IsUnique();
+
+                    b.ToTable("OpenMatch");
+                });
+
             modelBuilder.Entity("Booking.Api.Entities.PasswordResetOtp", b =>
                 {
                     b.Property<Guid>("Id")
@@ -227,6 +348,49 @@ namespace Booking.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PasswordResetOtps");
+                });
+
+            modelBuilder.Entity("Booking.Api.Entities.PrivateBookingParticipant", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("AmountToPay")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<Guid>("BookingCourtId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("InvitedPhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("PaidAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookingCourtId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PrivateBookingParticipant");
                 });
 
             modelBuilder.Entity("Booking.Api.Entities.RefreshToken", b =>
@@ -405,6 +569,25 @@ namespace Booking.Api.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Booking.Api.Entities.BookingCourt", b =>
+                {
+                    b.HasOne("Booking.Api.Entities.Court", "Court")
+                        .WithMany()
+                        .HasForeignKey("CourtId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Booking.Api.Entities.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Court");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Booking.Api.Entities.Club", b =>
                 {
                     b.HasOne("Booking.Api.Entities.ApplicationUser", "Owner")
@@ -423,6 +606,54 @@ namespace Booking.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Club");
+                });
+
+            modelBuilder.Entity("Booking.Api.Entities.MatchParticipant", b =>
+                {
+                    b.HasOne("Booking.Api.Entities.OpenMatch", "OpenMatch")
+                        .WithMany("Participants")
+                        .HasForeignKey("OpenMatchId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Booking.Api.Entities.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("OpenMatch");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Booking.Api.Entities.OpenMatch", b =>
+                {
+                    b.HasOne("Booking.Api.Entities.BookingCourt", "Booking")
+                        .WithOne("OpenMatch")
+                        .HasForeignKey("Booking.Api.Entities.OpenMatch", "BookingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+                });
+
+            modelBuilder.Entity("Booking.Api.Entities.PrivateBookingParticipant", b =>
+                {
+                    b.HasOne("Booking.Api.Entities.BookingCourt", "BookingCourt")
+                        .WithMany("Participants")
+                        .HasForeignKey("BookingCourtId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Booking.Api.Entities.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("BookingCourt");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Booking.Api.Entities.RefreshToken", b =>
@@ -487,9 +718,21 @@ namespace Booking.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Booking.Api.Entities.BookingCourt", b =>
+                {
+                    b.Navigation("OpenMatch");
+
+                    b.Navigation("Participants");
+                });
+
             modelBuilder.Entity("Booking.Api.Entities.Club", b =>
                 {
                     b.Navigation("Courts");
+                });
+
+            modelBuilder.Entity("Booking.Api.Entities.OpenMatch", b =>
+                {
+                    b.Navigation("Participants");
                 });
 #pragma warning restore 612, 618
         }

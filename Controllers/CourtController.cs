@@ -14,9 +14,7 @@ public class CourtController(ICourtService courtService) : ControllerBase
     // CREATE COURT
     [HttpPost]
     [Authorize(Roles = "ClubAdmin,SuperAdmin")]
-    public async Task<IActionResult> Create(
-        CreateCourtRequest request,
-        CancellationToken ct)
+    public async Task<IActionResult> Create(CreateCourtRequest request,CancellationToken ct)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -47,8 +45,8 @@ public class CourtController(ICourtService courtService) : ControllerBase
     }
 
     // GET ALL COURTS FOR A CLUB
-    [HttpGet("club/{clubId:int}")]
-    [Authorize(Roles = "ClubAdmin,SuperAdmin")]
+    [HttpGet("club/{clubId:guid}")]
+    [Authorize(Roles = "User,ClubAdmin,SuperAdmin")]
     public async Task<IActionResult> GetMyCourts(
         Guid clubId,
         CancellationToken ct)
