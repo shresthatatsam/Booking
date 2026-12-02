@@ -73,7 +73,7 @@ public class ClubController(IClubService clubService) : ControllerBase
     }
 
 
-    [Authorize(Roles = "SuperAdminOnly")]
+    [Authorize(Roles = "SuperAdmin")]
     [HttpPut("{clubId}/approve")]
     public async Task<IActionResult> ApproveClub(
     int clubId,
@@ -105,7 +105,7 @@ public class ClubController(IClubService clubService) : ControllerBase
         }
     }
 
-    [Authorize(Policy = "SuperAdminOnly")]
+    [Authorize(Roles = "SuperAdmin")]
     [HttpGet("pending")]
     public async Task<IActionResult> GetUnapprovedClubs(
     [FromQuery] int pageNumber = 1,
@@ -133,7 +133,7 @@ public class ClubController(IClubService clubService) : ControllerBase
         }
     }
 
-    [Authorize(Policy = "User,SuperAdminOnly")]
+    [Authorize(Roles = "User,SuperAdmin")]
     [HttpGet]
     public async Task<IActionResult> GetApprovedClubs(
     [FromQuery] int pageNumber = 1,
