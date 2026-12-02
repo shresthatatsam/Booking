@@ -14,7 +14,7 @@ public sealed class EmailSettings
     public string Username { get; set; } = "";
     public string Password { get; set; } = "";
     public string FromEmail { get; set; } = "";
-    public string FromName { get; set; } = "EverestRemit";
+    public string FromName { get; set; } = "Booking";
 }
 
 public sealed class EmailService(

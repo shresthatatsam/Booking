@@ -1,7 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Identity;
 
-namespace EverestRemit.Api.Data;
+namespace Booking.Api.Data;
 
 public static class RoleSeeder
 {

@@ -2,7 +2,6 @@ using Booking.Api.Data;
 using Booking.Api.Entities;
 using Booking.Api.Interfaces;
 using Booking.Api.Services;
-using EverestRemit.Api.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
@@ -35,8 +34,8 @@ builder.Services.AddIdentityCore<ApplicationUser>(o =>
 
 var secret = builder.Configuration["Jwt:Secret"];
 if (string.IsNullOrWhiteSpace(secret) || Encoding.UTF8.GetByteCount(secret) < 32) throw new InvalidOperationException("Set Jwt:Secret using user-secrets/environment variables; minimum 32 UTF-8 bytes.");
-var issuer = builder.Configuration["Jwt:Issuer"] ?? "EverestRemit";
-var audience = builder.Configuration["Jwt:Audience"] ?? "EverestRemitUsers";
+var issuer = builder.Configuration["Jwt:Issuer"] ?? "Booking";
+var audience = builder.Configuration["Jwt:Audience"] ?? "BookingUsers";
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>
 {
     o.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
@@ -58,7 +57,7 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "EverestRemit API",
+        Title = "Booking API",
         Version = "v1"
     });
 

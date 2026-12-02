@@ -176,8 +176,8 @@ public sealed class AuthService(
                 "Jwt:Secret must be configured with at least 32 UTF-8 bytes.");
         }
 
-        var issuer = config["Jwt:Issuer"] ?? "EverestRemit";
-        var audience = config["Jwt:Audience"] ?? "EverestRemitUsers";
+        var issuer = config["Jwt:Issuer"] ?? "Booking";
+        var audience = config["Jwt:Audience"] ?? "BookingUsers";
 
         var claims = new List<Claim>
         {
@@ -267,13 +267,13 @@ public sealed class AuthService(
 
     var html = $"""
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto">
-            <h2>Reset your EverestRemit password</h2>
+            <h2>Reset your Booking password</h2>
             <p>Use the following verification code to reset your password:</p>
             <h1 style="letter-spacing:8px">{otp}</h1>
             <p>This code expires in 5 minutes.</p>
             <p>If you did not request this, you can ignore this email.</p>
             <p>Never share this code with anyone.</p>
-            <p>EverestRemit Support</p>
+            <p>Booking Support</p>
         </div>
         """;
 
