@@ -1,5 +1,6 @@
 ﻿using Booking.Api.DTOs.RequestDtos.CLub;
 using Booking.Api.DTOs.ResponseDtos.CLub;
+using EverestRemit.Api.DTOs;
 
 namespace Booking.Api.Interfaces
 {
@@ -13,5 +14,10 @@ namespace Booking.Api.Interfaces
         Task<IReadOnlyList<ClubResponse>> GetMyClubsAsync(
             string userId,
             CancellationToken ct);
+
+        Task<bool> ApproveClubAsync(int clubId, CancellationToken ct);
+
+        Task<PaginatedResponse<ClubResponse>> GetUnapprovedClubsAsync(int pageNumber, int pageSize, CancellationToken ct);
+        Task<PaginatedResponse<ClubResponse>> GetApprovedClubsAsync(int pageNumber, int pageSize, CancellationToken ct);
     }
 }

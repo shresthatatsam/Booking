@@ -9,10 +9,7 @@ namespace Booking.Api.Services;
 
 public class CourtService(ApplicationDbContext db) : ICourtService
 {
-    public async Task<CourtResponse> CreateAsync(
-        string userId,
-        CreateCourtRequest request,
-        CancellationToken ct)
+    public async Task<CourtResponse> CreateAsync(string userId,CreateCourtRequest request,CancellationToken ct)
     {
         // Validate court name
         if (string.IsNullOrWhiteSpace(request.Name))
@@ -85,10 +82,7 @@ public class CourtService(ApplicationDbContext db) : ICourtService
         };
     }
 
-    public async Task<IReadOnlyList<CourtResponse>> GetMyCourtsAsync(
-        string userId,
-        int clubId,
-        CancellationToken ct)
+    public async Task<IReadOnlyList<CourtResponse>> GetMyCourtsAsync(string userId,int clubId,CancellationToken ct)
     {
         return await db.Courts
             .AsNoTracking()
