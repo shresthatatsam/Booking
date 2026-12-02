@@ -71,6 +71,20 @@ public sealed class AuthService(
             }
         }
 
+        if (r.AccountType == AccountType.SuperAdmin)
+        {
+            var clubAdminResult = await users.AddToRoleAsync(u, "SuperAdmin");
+
+            if (!clubAdminResult.Succeeded)
+            {
+                await users.DeleteAsync(u);
+
+                throw new InvalidOperationException(
+                    string.Join("; ",
+                        clubAdminResult.Errors.Select(e => e.Description)));
+            }
+        }
+
         return await CreateTokensAsync(u, ct);
     }
 
