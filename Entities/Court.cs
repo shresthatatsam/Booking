@@ -5,7 +5,7 @@ namespace Booking.Api.Entities
 {
     public class Court : BaseEntity
     {
-        public int ClubId { get; set; }
+        public Guid ClubId { get; set; }
         public Club? Club { get; set; }
         public string Name { get; set; } = "";
         public SportType Sport { get; set; }

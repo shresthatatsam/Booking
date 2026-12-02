@@ -1,16 +1,18 @@
 ﻿
+using Booking.Api.Entities.Base;
+
 namespace Booking.Api.Entities;
 
-public sealed class RefreshToken
+public sealed class RefreshToken : BaseEntity
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
+    //public Guid Id { get; set; } = Guid.NewGuid();
 
     public string UserId { get; set; } = string.Empty;
 
     // Store the SHA-256 hash, never the raw refresh token.
     public string TokenHash { get; set; } = string.Empty;
 
-    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    //public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
 
     public DateTime ExpiresAtUtc { get; set; }
 

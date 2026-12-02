@@ -1,4 +1,5 @@
 ﻿using Booking.Api.DTOs;
+using Booking.Api.DTOs.RequestDtos;
 using Booking.Api.DTOs.RequestDtos.CLub;
 using Booking.Api.DTOs.ResponseDtos.CLub;
 using Booking.Api.Interfaces;
@@ -16,9 +17,7 @@ public class ClubController(IClubService clubService) : ControllerBase
     // CREATE CLUB
     [HttpPost]
     [Authorize(Roles = "ClubAdmin,SuperAdmin")]
-    public async Task<IActionResult> Create(
-        CreateClubRequest request,
-        CancellationToken ct)
+    public async Task<IActionResult> Create(CreateClubRequest request,CancellationToken ct)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -51,8 +50,7 @@ public class ClubController(IClubService clubService) : ControllerBase
     // GET MY CLUBS
     [HttpGet("my")]
     [Authorize(Roles = "ClubAdmin,SuperAdmin")]
-    public async Task<IActionResult> GetMyClubs(
-        CancellationToken ct)
+    public async Task<IActionResult> GetMyClubs(CancellationToken ct)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -75,9 +73,7 @@ public class ClubController(IClubService clubService) : ControllerBase
 
     [Authorize(Roles = "SuperAdmin")]
     [HttpPut("{clubId}/approve")]
-    public async Task<IActionResult> ApproveClub(
-    int clubId,
-    CancellationToken ct)
+    public async Task<IActionResult> ApproveClub(Guid clubId,CancellationToken ct)
     {
         try
         {
@@ -107,57 +103,51 @@ public class ClubController(IClubService clubService) : ControllerBase
 
     [Authorize(Roles = "SuperAdmin")]
     [HttpGet("pending")]
-    public async Task<IActionResult> GetUnapprovedClubs(
-    [FromQuery] int pageNumber = 1,
-    [FromQuery] int pageSize = 10,
-    CancellationToken ct = default)
+    public async Task<IActionResult> GetUnapprovedClubs([FromQuery] PaginationRequest request,CancellationToken ct)
     {
         try
         {
             var result = await clubService.GetUnapprovedClubsAsync(
-                pageNumber,
-                pageSize,
+                request.PageNumber,
+                request.PageSize,
                 ct);
 
             return Ok(
                 ApiResponse<PaginatedResponse<ClubResponse>>.Ok(
                     result,
-                    "Unapproved clubs retrieved successfully"));
+                    "Pending clubs retrieved successfully"));
         }
         catch (Exception)
         {
             return StatusCode(
                 500,
                 ApiResponse<object>.Fail(
-                    "An error occurred while retrieving unapproved clubs"));
+                    "An error occurred while retrieving pending clubs"));
         }
     }
 
     [Authorize(Roles = "User,SuperAdmin")]
     [HttpGet]
-    public async Task<IActionResult> GetApprovedClubs(
-    [FromQuery] int pageNumber = 1,
-    [FromQuery] int pageSize = 10,
-    CancellationToken ct = default)
+    public async Task<IActionResult> GetApprovedClubs([FromQuery] PaginationRequest request,CancellationToken ct)
     {
         try
         {
             var result = await clubService.GetApprovedClubsAsync(
-                pageNumber,
-                pageSize,
+                request.PageNumber,
+                request.PageSize,
                 ct);
 
             return Ok(
                 ApiResponse<PaginatedResponse<ClubResponse>>.Ok(
                     result,
-                    "Unapproved clubs retrieved successfully"));
+                    "Approved clubs retrieved successfully"));
         }
         catch (Exception)
         {
             return StatusCode(
                 500,
                 ApiResponse<object>.Fail(
-                    "An error occurred while retrieving unapproved clubs"));
+                    "An error occurred while retrieving approved clubs"));
         }
     }
 

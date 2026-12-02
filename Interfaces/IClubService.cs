@@ -15,7 +15,7 @@ namespace Booking.Api.Interfaces
             string userId,
             CancellationToken ct);
 
-        Task<bool> ApproveClubAsync(int clubId, CancellationToken ct);
+        Task<bool> ApproveClubAsync(Guid clubId, CancellationToken ct);
 
         Task<PaginatedResponse<ClubResponse>> GetUnapprovedClubsAsync(int pageNumber, int pageSize, CancellationToken ct);
         Task<PaginatedResponse<ClubResponse>> GetApprovedClubsAsync(int pageNumber, int pageSize, CancellationToken ct);

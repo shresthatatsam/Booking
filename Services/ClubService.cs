@@ -67,20 +67,20 @@ public class ClubService(ApplicationDbContext db) : IClubService
             .ToListAsync(ct);
     }
 
-        public async Task<bool> ApproveClubAsync(int clubId, CancellationToken ct)
+        public async Task<bool> ApproveClubAsync(Guid clubId, CancellationToken ct)
         {
-            //var club = await db.Clubs
-            //    .FirstOrDefaultAsync(x => x.Id == clubId, ct);
+            var club = await db.Clubs
+                .FirstOrDefaultAsync(x => x.Id == clubId, ct);
 
-            //if (club == null)
-            //    return false;
+            if (club == null)
+                return false;
 
-            //if (club.IsApproved)
-            //    return true;
+            if (club.IsApproved)
+                return true;
 
-            //club.IsApproved = true;
+            club.IsApproved = true;
 
-            //await db.SaveChangesAsync(ct);
+            await db.SaveChangesAsync(ct);
 
             return true;
         }

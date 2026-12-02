@@ -4,7 +4,7 @@ namespace Booking.Api.DTOs.RequestDtos.Court;
 
 public class CreateCourtRequest
 {
-    public int ClubId { get; set; }
+    public Guid ClubId { get; set; }
 
     public string Name { get; set; } = "";
 

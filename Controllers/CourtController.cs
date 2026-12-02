@@ -50,7 +50,7 @@ public class CourtController(ICourtService courtService) : ControllerBase
     [HttpGet("club/{clubId:int}")]
     [Authorize(Roles = "ClubAdmin,SuperAdmin")]
     public async Task<IActionResult> GetMyCourts(
-        int clubId,
+        Guid clubId,
         CancellationToken ct)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -76,7 +76,7 @@ public class CourtController(ICourtService courtService) : ControllerBase
     [HttpGet("{courtId:int}")]
     [Authorize(Roles = "ClubAdmin,SuperAdmin")]
     public async Task<IActionResult> GetById(
-        int courtId,
+        Guid courtId,
         CancellationToken ct)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

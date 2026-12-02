@@ -7,7 +7,7 @@ public class CourtResponse : BaseEntity
 {
     //public int Id { get; set; }
 
-    public int ClubId { get; set; }
+    public Guid ClubId { get; set; }
 
     public string ClubName { get; set; } = "";
 

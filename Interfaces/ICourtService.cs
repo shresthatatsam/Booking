@@ -11,11 +11,11 @@ public interface ICourtService
 
     Task<IReadOnlyList<CourtResponse>> GetMyCourtsAsync(
         string userId,
-        int clubId,
+        Guid clubId,
         CancellationToken ct);
 
     Task<CourtResponse?> GetByIdAsync(
         string userId,
-        int courtId,
+        Guid courtId,
         CancellationToken ct);
 }
