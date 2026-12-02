@@ -177,7 +177,8 @@ namespace Booking.Api.Migrations
                         .HasColumnType("time");
 
                     b.Property<decimal>("PricePerHour")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<int>("SlotMinutes")
                         .HasColumnType("int");

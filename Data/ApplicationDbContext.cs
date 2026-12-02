@@ -33,5 +33,9 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
                 .HasForeignKey(x => x.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
+
+        b.Entity<Court>()
+       .Property(x => x.PricePerHour)
+       .HasPrecision(10, 2);
     }
 }
