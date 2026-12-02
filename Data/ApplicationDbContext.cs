@@ -14,7 +14,15 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
-      b.Entity<RefreshToken>(entity =>
+        
+        b.Entity<Club>()
+       .HasMany(c => c.Courts)
+       .WithOne(c => c.Club)
+       .HasForeignKey(c => c.ClubId)
+       .IsRequired()
+       .OnDelete(DeleteBehavior.Cascade);
+
+        b.Entity<RefreshToken>(entity =>
         {
             entity.HasKey(x => x.Id);
 
@@ -33,5 +41,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
                 .HasForeignKey(x => x.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
+        b.Entity<Court>()
+       .Property(x => x.PricePerHour)
+       .HasPrecision(10, 2);
     }
 }

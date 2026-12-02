@@ -63,7 +63,9 @@ namespace Booking.Api.Migrations
                     ExpiresAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UsedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: true),
                     FailedAttempts = table.Column<int>(type: "int", nullable: false),
-                    CreatedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -208,10 +210,12 @@ namespace Booking.Api.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     TokenHash = table.Column<string>(type: "nvarchar(64)", maxLength: 64, nullable: false),
-                    CreatedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ExpiresAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     RevokedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ReplacedByTokenId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    ReplacedByTokenId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -229,11 +233,10 @@ namespace Booking.Api.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ClubId = table.Column<int>(type: "int", nullable: false),
-                    ClubId1 = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    ClubId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Sport = table.Column<int>(type: "int", nullable: false),
-                    PricePerHour = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    PricePerHour = table.Column<decimal>(type: "decimal(10,2)", precision: 10, scale: 2, nullable: false),
                     OpenTime = table.Column<TimeOnly>(type: "time", nullable: false),
                     CloseTime = table.Column<TimeOnly>(type: "time", nullable: false),
                     SlotMinutes = table.Column<int>(type: "int", nullable: false),
@@ -247,10 +250,11 @@ namespace Booking.Api.Migrations
                 {
                     table.PrimaryKey("PK_Courts", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Courts_Clubs_ClubId1",
-                        column: x => x.ClubId1,
+                        name: "FK_Courts_Clubs_ClubId",
+                        column: x => x.ClubId,
                         principalTable: "Clubs",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
@@ -298,9 +302,9 @@ namespace Booking.Api.Migrations
                 column: "OwnerId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Courts_ClubId1",
+                name: "IX_Courts_ClubId",
                 table: "Courts",
-                column: "ClubId1");
+                column: "ClubId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RefreshTokens_TokenHash",

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Booking.Api.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261202144106_initial")]
+    [Migration("20261202154426_initial")]
     partial class initial
     {
         /// <inheritdoc />
@@ -153,10 +153,7 @@ namespace Booking.Api.Migrations
                     b.Property<TimeOnly>("CloseTime")
                         .HasColumnType("time");
 
-                    b.Property<int>("ClubId")
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("ClubId1")
+                    b.Property<Guid>("ClubId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAtUtc")
@@ -179,7 +176,8 @@ namespace Booking.Api.Migrations
                         .HasColumnType("time");
 
                     b.Property<decimal>("PricePerHour")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<int>("SlotMinutes")
                         .HasColumnType("int");
@@ -192,7 +190,7 @@ namespace Booking.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ClubId1");
+                    b.HasIndex("ClubId");
 
                     b.ToTable("Courts");
                 });
@@ -212,9 +210,15 @@ namespace Booking.Api.Migrations
                     b.Property<int>("FailedAttempts")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("OtpHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("UsedAtUtc")
                         .HasColumnType("datetime2");
@@ -240,6 +244,9 @@ namespace Booking.Api.Migrations
                     b.Property<DateTime>("ExpiresAtUtc")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<Guid?>("ReplacedByTokenId")
                         .HasColumnType("uniqueidentifier");
 
@@ -250,6 +257,9 @@ namespace Booking.Api.Migrations
                         .IsRequired()
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -411,7 +421,9 @@ namespace Booking.Api.Migrations
                 {
                     b.HasOne("Booking.Api.Entities.Club", "Club")
                         .WithMany("Courts")
-                        .HasForeignKey("ClubId1");
+                        .HasForeignKey("ClubId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Club");
                 });
