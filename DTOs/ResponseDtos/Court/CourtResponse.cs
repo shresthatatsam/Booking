@@ -1,10 +1,11 @@
-﻿using Booking.Api.Enum;
+﻿using Booking.Api.Entities.Base;
+using Booking.Api.Enum;
 
 namespace Booking.Api.DTOs.RequestDtos.Court;
 
-public class CourtResponse
+public class CourtResponse : BaseEntity
 {
-    public int Id { get; set; }
+    //public int Id { get; set; }
 
     public int ClubId { get; set; }
 
@@ -26,7 +27,7 @@ public class CourtResponse
 
     public int MaxPlayers { get; set; }
 
-    public bool IsActive { get; set; }
+    //public bool IsActive { get; set; }
 
-    public DateTime CreatedAtUtc { get; set; }
+    //public DateTime CreatedAtUtc { get; set; }
 }

@@ -100,11 +100,9 @@ namespace Booking.Api.Migrations
 
             modelBuilder.Entity("Booking.Api.Entities.Club", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -145,17 +143,18 @@ namespace Booking.Api.Migrations
 
             modelBuilder.Entity("Booking.Api.Entities.Court", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<TimeOnly>("CloseTime")
                         .HasColumnType("time");
 
                     b.Property<int>("ClubId")
                         .HasColumnType("int");
+
+                    b.Property<Guid?>("ClubId1")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
@@ -190,7 +189,7 @@ namespace Booking.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ClubId");
+                    b.HasIndex("ClubId1");
 
                     b.ToTable("Courts");
                 });
@@ -409,9 +408,7 @@ namespace Booking.Api.Migrations
                 {
                     b.HasOne("Booking.Api.Entities.Club", "Club")
                         .WithMany("Courts")
-                        .HasForeignKey("ClubId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ClubId1");
 
                     b.Navigation("Club");
                 });
