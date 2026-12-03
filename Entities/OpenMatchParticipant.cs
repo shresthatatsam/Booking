@@ -2,7 +2,7 @@
 
 namespace Booking.Api.Entities
 {
-    public class MatchParticipant : BaseEntity
+    public class OpenMatchParticipant : BaseEntity
     {
         public Guid OpenMatchId { get; set; }
         public OpenMatch? OpenMatch { get; set; }

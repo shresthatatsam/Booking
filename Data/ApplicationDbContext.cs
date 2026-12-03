@@ -72,19 +72,19 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
             .HasForeignKey<OpenMatch>(m => m.BookingId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        b.Entity<MatchParticipant>()
+        b.Entity<OpenMatchParticipant>()
             .HasOne(p => p.OpenMatch)
             .WithMany(m => m.Participants)
             .HasForeignKey(p => p.OpenMatchId)
             .OnDelete(DeleteBehavior.NoAction);
 
-        b.Entity<MatchParticipant>()
+        b.Entity<OpenMatchParticipant>()
             .HasOne(p => p.User)
             .WithMany()
             .HasForeignKey(p => p.UserId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.Entity<MatchParticipant>()
+        b.Entity<OpenMatchParticipant>()
                 .HasIndex(p => new
                 {
                     p.OpenMatchId,

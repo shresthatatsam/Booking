@@ -19,7 +19,7 @@ namespace Booking.Api.Entities
             = MatchStatus.Open;
 
         // Other players, excluding the host.
-        public ICollection<MatchParticipant> Participants { get; set; }
-            = new List<MatchParticipant>();
+        public ICollection<OpenMatchParticipant> Participants { get; set; }
+            = new List<OpenMatchParticipant>();
     }
 }
